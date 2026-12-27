@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#170d12" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23170d12'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23d8a84a' stroke-width='4'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='28' fill='%23d8a84a' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E"
+    />
+    <title>Paramapadham</title>
+    <script type="module" crossorigin src="./assets/index-CZwgqtc0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Ck02bqef.css">
+  </head>
+  <body>
+    <div id="scene-container" aria-hidden="true"></div>
+
+    <main id="app">
+      <section id="setup" class="screen">
+        <div class="setup-shell">
+          <div class="setup-intro">
+            <p class="eyebrow" data-i18n="eyebrow">Paramapadham · Vaikuntha Ekadashi</p>
+            <h1 data-i18n="appTitle">Paramapadham</h1>
+            <p class="lede" data-i18n="lede">
+              A temple-board game of virtue and vice. Roll, climb, slide, and seek Vaikuntha.
+            </p>
+
+            <label class="field">
+              <span data-i18n="quality">Quality</span>
+              <select id="quality">
+                <option value="low" data-i18n="qualityLow">Low</option>
+                <option value="medium" selected data-i18n="qualityMedium">Medium</option>
+                <option value="high" data-i18n="qualityHigh">High</option>
+              </select>
+            </label>
+
+            <p class="setup-note" data-i18n="setupNote">
+              One player can play alone, or add up to three computer opponents.
+            </p>
+          </div>
+
+          <form id="setup-form" class="setup-form" novalidate>
+            <div class="setup-row">
+              <span data-i18n="playerCount">Number of players</span>
+              <div id="player-count" class="segmented" role="group" aria-label="Number of players">
+                <button type="button" data-count="1" class="is-active">1</button>
+                <button type="button" data-count="2">2</button>
+                <button type="button" data-count="3">3</button>
+                <button type="button" data-count="4">4</button>
+              </div>
+            </div>
+
+            <div id="player-cards" class="player-cards" aria-label="Players"></div>
+
+            <label class="toggle cpu-all">
+              <input type="checkbox" id="cpu-all" />
+              <span data-i18n="cpuAfterFirst">Players after the first are computer opponents</span>
+            </label>
+
+            <div id="method-row" class="setup-row">
+              <span data-i18n="throwingMethod">Throwing method</span>
+              <select id="method">
+                <option value="dhayakattai" data-i18n="methodDhayakattai">Brass dhayakattai</option>
+                <option value="cowrie" data-i18n="methodCowrie">Cowrie shells (சோழி)</option>
+              </select>
+            </div>
+
+            <fieldset class="rules-field">
+              <legend data-i18n="rules">Rules</legend>
+              <label class="toggle">
+                <input type="checkbox" id="rule-entry" checked />
+                <span data-i18n="entryByOne">A 1 is needed to enter the board</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" id="rule-extra" checked />
+                <span data-i18n="extraThrows">Hold 1, 5, or 6 until 2, 3, or 4, then sum and move</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" id="rule-toprow" checked />
+                <span data-i18n="topRowOne">Final entry: roll 1 at 132 to reach 133</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" id="rule-exact" checked />
+                <span data-i18n="exactFinish">An exact roll is needed to reach 143</span>
+              </label>
+            </fieldset>
+
+            <div class="setup-actions">
+              <button type="submit" id="start-btn" class="primary" data-i18n="startGame">Start game</button>
+              <button type="button" id="resume-btn" class="secondary hidden" data-i18n="resume">
+                Resume saved game
+              </button>
+            </div>
+            <p id="setup-status" class="status" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="game" class="screen is-hidden" aria-label="Game">
+        <header class="game-header">
+          <button id="quit-btn" class="icon-button" type="button" title="Quit to setup" aria-label="Quit to setup">
+            ←
+          </button>
+          <div class="current-turn">
+            <span class="label" data-i18n="currentPlayer">Current player</span>
+            <strong id="current-player">Player 1</strong>
+          </div>
+          <div class="header-actions">
+            <button id="undo-btn" type="button" class="small-button" data-i18n="undo">Undo</button>
+            <div class="presets" role="group" aria-label="Camera presets">
+              <button type="button" data-preset="top" data-i18n="top">Top</button>
+              <button type="button" data-preset="tilted" class="is-active" data-i18n="tilted">Tilted</button>
+              <button type="button" data-preset="follow" data-i18n="follow">Follow</button>
+            </div>
+            <button id="text-btn" type="button" class="small-button" aria-pressed="false">Aa</button>
+            <button id="motion-btn" type="button" class="small-button" aria-pressed="false">Motion</button>
+          </div>
+          <button id="roll-btn" type="button" class="roll-button" data-i18n="roll">Roll</button>
+        </header>
+
+        <aside class="hud-side">
+          <div class="panel players-panel">
+            <h2 data-i18n="playersTitle">Players</h2>
+            <div id="players-panel" class="players-list"></div>
+          </div>
+          <div id="log-panel" class="panel log-panel">
+            <div class="log-heading">
+              <h2 data-i18n="moveLog">Move log</h2>
+              <div class="log-heading-actions">
+                <span id="last-throw" class="last-throw"></span>
+                <button id="log-toggle" type="button" class="small-button log-toggle" aria-controls="move-log" aria-expanded="true">
+                  Hide log
+                </button>
+              </div>
+            </div>
+            <ol id="move-log" class="move-log"></ol>
+          </div>
+        </aside>
+
+        <div id="banner" class="banner" role="status" aria-live="polite"></div>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+        <div id="game-over" class="overlay hidden">
+          <div class="overlay-card">
+            <p class="eyebrow" data-i18n="gameOver">Game over</p>
+            <h2 id="winner-name">Player 1</h2>
+            <p id="winner-detail"></p>
+            <div class="overlay-actions">
+              <button id="play-again-btn" type="button" class="primary" data-i18n="playAgain">Play again</button>
+              <button id="change-players-btn" type="button" class="secondary" data-i18n="changePlayers">
+                Change players
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="square-popup" class="popup hidden" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+          <div class="popup-card">
+            <button id="popup-close" class="popup-close" type="button" aria-label="Close details">×</button>
+            <img id="popup-image" class="popup-image" alt="" />
+            <div class="popup-content">
+              <span id="popup-type" class="popup-type"></span>
+              <h2 id="popup-title"></h2>
+              <p id="popup-ta" class="popup-ta"></p>
+              <p id="popup-detail" class="popup-detail"></p>
+              <div id="popup-meta" class="popup-meta"></div>
+              <div id="popup-route" class="popup-route hidden">
+                <div id="popup-route-text" class="popup-route-text"></div>
+                <div class="popup-destination">
+                  <img id="popup-destination-image" class="popup-destination-image" alt="" />
+                  <div class="popup-destination-copy">
+                    <span class="popup-destination-label" data-i18n="destination">Destination</span>
+                    <strong id="popup-destination-name"></strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </body>
+</html>
